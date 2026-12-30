@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540"
+     role="img" aria-labelledby="title desc" fill="#a2a7ac" font-size="14"
+     font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+  <title id="title">pi-token-speed in Pi v0.85.1</title>
+  <desc id="desc">Pi explains how a 1.2 second wait followed by 144 tokens in 3.6 seconds gives a generation rate of 40 tokens per second and an overall request throughput of 30 tokens per second.</desc>
+  <style>
+    .value { fill: #c0c5ca }
+    .pending, .measuring, .streaming { opacity: 0 }
+
+    /* The completed terminal is also the static and reduced-motion view. */
+    @media (prefers-reduced-motion: no-preference) {
+      .pending, .measuring, .streaming, .complete, .clock, .rates {
+        animation: 10s step-end infinite;
+      }
+      .pending { animation-name: wait }
+      .clock { animation: elapsed 10s steps(3) infinite }
+      .rates { animation: rates 10s steps(5) infinite }
+      .measuring { animation-name: measure }
+      .streaming { animation-name: stream }
+      .complete { animation-name: finish }
+      .cursor { animation: blink 1s step-end infinite }
+
+      /* First output at 1.2s, live samples from 1.7s, last output at 4.8s. */
+      @keyframes wait { 0% { opacity: 1 } 12% { opacity: 0 } }
+      @keyframes elapsed { 0% { transform: translateY(0) } 15% { transform: translateY(-54px) } }
+      @keyframes measure { 0%, 17% { opacity: 0 } 12% { opacity: 1 } }
+      @keyframes stream { 0%, 48% { opacity: 0 } 17% { opacity: 1 } }
+      @keyframes rates { 17% { transform: translateY(0) } 48% { transform: translateY(-90px) } }
+      @keyframes finish { 0% { opacity: 0 } 48% { opacity: 1 } }
+      /* Reveal small chunks within each line, on the same clock as the footer. */
+      #intro rect { animation: intro 10s steps(17) infinite }
+      #timing rect { animation: timing 10s steps(77) infinite }
+      #speed rect { animation: speed 10s steps(25) infinite }
+      #request rect { animation: request 10s steps(25) infinite }
+      #summary rect { animation: summary 10s steps(47) infinite }
+      @keyframes intro { 0%, 11.56% { transform: scaleX(0) } 19%, 100% { transform: scaleX(1) } }
+      @keyframes timing { 0%, 19% { transform: scaleX(0) } 27.8%, 100% { transform: scaleX(1) } }
+      @keyframes speed { 0%, 28% { transform: scaleX(0) } 33%, 100% { transform: scaleX(1) } }
+      @keyframes request { 0%, 33% { transform: scaleX(0) } 38%, 100% { transform: scaleX(1) } }
+      @keyframes summary { 0%, 38% { transform: scaleX(0) } 48%, 100% { transform: scaleX(1) } }
+      @keyframes blink { 50% { opacity: 0 } }
+    }
+  </style>
+  <defs>
+    <clipPath id="intro" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>
+    <clipPath id="timing" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>
+    <clipPath id="speed" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>
+    <clipPath id="request" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>
+    <clipPath id="summary" clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>
+  </defs>
+  <rect width="1000" height="540" fill="#262b31"/>
+
+  <g id="startup" transform="translate(10 0)">
+    <text y="21"><tspan fill="#79b9b5" font-weight="bold">pi</tspan> v0.85.1</text>
+    <text y="39">escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more</text>
+    <text y="57">Press ctrl+o to show full startup help and loaded resources.</text>
+    <text y="93">Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.</text>
+    <text y="129" fill="#dca645">[Extensions]</text>
+    <text x="17" y="147">@chenlongapps/pi-token-speed@latest</text>
+    <text y="201">Thinking level: minimal</text>
+  </g>
+
+  <g id="conversation">
+    <rect y="224" width="1000" height="54" fill="#e7e9e9"/>
+    <text x="10" y="256" fill="#1e2329">Why does Pi show 40 t/s when my benchmark reports 30 t/s? Walk me through the math.</text>
+    <g class="reply" fill="#f5f6f7" transform="translate(10 310)">
+      <text clip-path="url(#intro)">The difference is when each timer starts. Take a 144-token response:</text>
+      <text y="27" clip-path="url(#timing)">First token at 1.2s, last token at 4.8s. That leaves 3.6s of generation time.</text>
+      <text y="47" clip-path="url(#speed)"><tspan fill="#79b9b5">Generation speed</tspan><tspan x="185">144 / (4.8 − 1.2) = 40.0 t/s</tspan></text>
+      <text y="67" clip-path="url(#request)"><tspan fill="#79b9b5">Request throughput</tspan><tspan x="185">144 / 4.8</tspan><tspan x="337">= 30.0 t/s</tspan></text>
+      <text y="94" clip-path="url(#summary)">Compare your benchmark with request throughput in /token-speed. Both include the initial wait.</text>
+    </g>
+  </g>
+
+  <g id="editor" transform="translate(0 90)">
+    <path d="M0 342.5H1000 M0 378.5H1000" stroke="#83888c"/>
+    <rect class="cursor" x="10" y="352" width="8.5" height="18" fill="#fafafa"/>
+  </g>
+
+  <g id="footer" transform="translate(0 90)">
+    <text x="10" y="400">~/Workspace/pi-token-speed (main)</text>
+    <text x="10" y="418" class="complete">↑1.1k ↓144 $0.011 (sub) 0.5%/272k (auto)</text>
+    <text x="990" y="418" text-anchor="end">(openai-codex) gpt-6.3-astra • minimal</text>
+
+    <!-- First turn: session averages become available at completion. -->
+    <g id="status">
+      <g class="pending">
+        <text x="10" y="436"><tspan fill="#79b9b5">◌</tspan> waiting</text>
+        <svg x="95" y="422" width="62" height="18" overflow="hidden">
+          <g class="clock value">
+            <text y="14">0ms</text>
+            <text y="32">500ms</text>
+            <text y="50">1.0s</text>
+          </g>
+        </svg>
+      </g>
+      <text class="measuring" x="10" y="436"><tspan fill="#79b9b5">◌</tspan> measuring <tspan class="value">0ms</tspan></text>
+      <g class="streaming">
+        <text x="10" y="436" fill="#79b9b5">●</text>
+        <svg x="27" y="422" width="100" height="18" overflow="hidden">
+          <g class="rates value">
+            <text y="14">~36.8 t/s</text>
+            <text y="32">~39.2 t/s</text>
+            <text y="50">~41.6 t/s</text>
+            <text y="68">~42.1 t/s</text>
+            <text y="86">~40.5 t/s</text>
+          </g>
+        </svg>
+      </g>
+      <text class="complete" x="10" y="436"><tspan fill="#70bd80">✓</tspan> <tspan class="value">40.0 t/s</tspan> · AVG <tspan class="value">40.0 t/s</tspan> · TTFT <tspan class="value">1.2s</tspan></text>
+    </g>
+  </g>
+</svg>
